@@ -1,0 +1,2306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Celebrity Care Salon – Premium Beauty Experience</title>
+  <meta name="description" content="Celebrity Care Salon – Premium beauty services including haircuts, facials, makeup, and spa treatments. Book your appointment today."/>
+
+  <!-- Google Fonts: Cormorant Garamond + DM Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+
+  <style>
+    /* ============================================================
+       CSS CUSTOM PROPERTIES – Edit colors/fonts here
+    ============================================================ */
+    :root {
+      --cream:       #FAF7F2;
+      --ivory:       #F5F0E8;
+      --blush:       #F2C4CE;
+      --rose:        #D4849A;
+      --deep-rose:   #A85C72;
+      --gold:        #C9A96E;
+      --gold-light:  #E8D5B0;
+      --champagne:   #F7E9D0;
+      --charcoal:    #2C2420;
+      --muted:       #7A6A60;
+      --white:       #FFFFFF;
+
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body:    'DM Sans', sans-serif;
+
+      --radius:      12px;
+      --radius-lg:   20px;
+      --shadow:      0 4px 24px rgba(44,36,32,0.08);
+      --shadow-lg:   0 12px 48px rgba(44,36,32,0.14);
+      --transition:  0.35s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--cream);
+      color: var(--charcoal);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    img { max-width: 100%; display: block; }
+    a  { text-decoration: none; color: inherit; }
+
+    /* ============================================================
+       LOADER ANIMATION
+    ============================================================ */
+    #loader {
+      position: fixed;
+      inset: 0;
+      background: var(--cream);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+    #loader.hidden { opacity: 0; visibility: hidden; }
+
+    .loader-logo {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      color: var(--charcoal);
+      letter-spacing: 0.08em;
+      margin-bottom: 24px;
+    }
+    .loader-logo span { color: var(--gold); }
+
+    .loader-bar {
+      width: 120px;
+      height: 2px;
+      background: var(--gold-light);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .loader-bar::after {
+      content: '';
+      display: block;
+      width: 40%;
+      height: 100%;
+      background: var(--gold);
+      border-radius: 2px;
+      animation: loaderMove 1s ease-in-out infinite alternate;
+    }
+    @keyframes loaderMove {
+      from { transform: translateX(-100%); }
+      to   { transform: translateX(260%); }
+    }
+
+    /* ============================================================
+       SCROLLBAR STYLING
+    ============================================================ */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--cream); }
+    ::-webkit-scrollbar-thumb { background: var(--gold-light); border-radius: 3px; }
+
+    /* ============================================================
+       STICKY NAVBAR
+    ============================================================ */
+    #navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 18px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background var(--transition), box-shadow var(--transition), padding var(--transition);
+    }
+    #navbar.scrolled {
+      background: rgba(250,247,242,0.96);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 2px 20px rgba(44,36,32,0.08);
+      padding: 12px 5%;
+    }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--charcoal);
+    }
+    .nav-logo span { color: var(--gold); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      transition: color var(--transition);
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -2px; left: 0;
+      width: 0; height: 1px;
+      background: var(--gold);
+      transition: width var(--transition);
+    }
+    .nav-links a:hover { color: var(--charcoal); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-cta {
+      background: var(--gold);
+      color: var(--white) !important;
+      padding: 10px 22px;
+      border-radius: 50px;
+      font-size: 0.8rem !important;
+      font-weight: 600 !important;
+      letter-spacing: 0.06em !important;
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition) !important;
+    }
+    .nav-cta::after { display: none !important; }
+    .nav-cta:hover {
+      background: var(--deep-rose) !important;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(201,169,110,0.35) !important;
+    }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 6px;
+      background: none;
+      border: none;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px; height: 2px;
+      background: var(--charcoal);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+    .hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile menu */
+    .mobile-menu {
+      position: fixed;
+      top: 0; right: -100%;
+      width: min(320px, 85vw);
+      height: 100vh;
+      background: var(--white);
+      z-index: 999;
+      padding: 90px 40px 40px;
+      box-shadow: -8px 0 40px rgba(44,36,32,0.12);
+      transition: right var(--transition);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .mobile-menu.open { right: 0; }
+    .mobile-menu a {
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: var(--charcoal);
+      padding: 14px 0;
+      border-bottom: 1px solid var(--ivory);
+      transition: color var(--transition), padding-left var(--transition);
+    }
+    .mobile-menu a:hover { color: var(--gold); padding-left: 8px; }
+    .mobile-menu .mobile-cta {
+      margin-top: 24px;
+      background: var(--gold);
+      color: var(--white);
+      padding: 16px 28px;
+      border-radius: 50px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border-bottom: none;
+    }
+    .mobile-menu .mobile-cta:hover { background: var(--deep-rose); padding-left: 28px; }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(44,36,32,0.35);
+      z-index: 998;
+      opacity: 0; visibility: hidden;
+      transition: var(--transition);
+    }
+    .overlay.show { opacity: 1; visibility: visible; }
+
+    /* ============================================================
+       SECTION UTILITY
+    ============================================================ */
+    section { width: 100%; }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 5%;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(201,169,110,0.1);
+      padding: 6px 16px;
+      border-radius: 50px;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 600;
+      color: var(--charcoal);
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+    .section-title em { color: var(--rose); font-style: italic; }
+
+    .section-sub {
+      font-size: 0.95rem;
+      color: var(--muted);
+      max-width: 520px;
+      line-height: 1.75;
+    }
+
+    /* Fade-in on scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ============================================================
+       HERO SECTION
+    ============================================================ */
+    #hero {
+      min-height: 100vh;
+      background:
+        linear-gradient(135deg, rgba(250,247,242,0.97) 0%, rgba(242,196,206,0.15) 50%, rgba(201,169,110,0.08) 100%),
+        radial-gradient(ellipse at 70% 50%, rgba(242,196,206,0.3) 0%, transparent 60%),
+        radial-gradient(ellipse at 20% 80%, rgba(201,169,110,0.15) 0%, transparent 50%);
+      display: flex;
+      align-items: center;
+      padding: 120px 0 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Decorative circles */
+    #hero::before {
+      content: '';
+      position: absolute;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      border: 1px solid rgba(201,169,110,0.15);
+      right: -200px; top: 50%;
+      transform: translateY(-50%);
+    }
+    #hero::after {
+      content: '';
+      position: absolute;
+      width: 400px; height: 400px;
+      border-radius: 50%;
+      border: 1px solid rgba(242,196,206,0.25);
+      right: -100px; top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .hero-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .hero-left { position: relative; z-index: 1; }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--champagne);
+      border: 1px solid var(--gold-light);
+      padding: 8px 18px;
+      border-radius: 50px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--gold);
+      letter-spacing: 0.05em;
+      margin-bottom: 28px;
+      animation: fadeInDown 0.8s ease 0.3s both;
+    }
+    .hero-badge::before {
+      content: '✦';
+      font-size: 0.65rem;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 6vw, 4.8rem);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--charcoal);
+      margin-bottom: 24px;
+      animation: fadeInUp 0.9s ease 0.4s both;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--deep-rose);
+      display: block;
+    }
+    .hero-title .gold-word { color: var(--gold); }
+
+    .hero-desc {
+      font-size: 1.05rem;
+      color: var(--muted);
+      line-height: 1.8;
+      max-width: 440px;
+      margin-bottom: 36px;
+      animation: fadeInUp 0.9s ease 0.55s both;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      animation: fadeInUp 0.9s ease 0.7s both;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--gold);
+      color: var(--white);
+      padding: 16px 32px;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      border: none;
+      cursor: pointer;
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+      box-shadow: 0 6px 28px rgba(201,169,110,0.35);
+    }
+    .btn-primary:hover {
+      background: var(--deep-rose);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 36px rgba(168,92,114,0.35);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--charcoal);
+      padding: 16px 32px;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      border: 1.5px solid var(--gold-light);
+      cursor: pointer;
+      transition: border-color var(--transition), color var(--transition), background var(--transition);
+    }
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(201,169,110,0.06);
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 36px;
+      margin-top: 48px;
+      animation: fadeInUp 0.9s ease 0.85s both;
+    }
+    .stat-item { text-align: center; }
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--charcoal);
+      line-height: 1;
+    }
+    .stat-num span { color: var(--gold); }
+    .stat-label { font-size: 0.78rem; color: var(--muted); margin-top: 4px; letter-spacing: 0.05em; }
+
+    /* Hero Image Collage */
+    .hero-right {
+      position: relative;
+      z-index: 1;
+      animation: fadeInRight 1s ease 0.5s both;
+    }
+
+    .hero-img-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 14px;
+      position: relative;
+    }
+
+    .hero-img-card {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+    .hero-img-card:nth-child(1) {
+      grid-column: 1 / 2;
+      grid-row: 1 / 3;
+    }
+    .hero-img-card:nth-child(2) { grid-column: 2; grid-row: 1; }
+    .hero-img-card:nth-child(3) { grid-column: 2; grid-row: 2; }
+
+    /* Placeholder gradient images */
+    .img-placeholder {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .img-placeholder::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: inherit;
+      opacity: 0.9;
+    }
+
+    .img-p1 {
+      height: 320px;
+      background: linear-gradient(145deg, #F2C4CE 0%, #D4849A 50%, #A85C72 100%);
+    }
+    .img-p2 {
+      height: 150px;
+      background: linear-gradient(145deg, #E8D5B0 0%, #C9A96E 100%);
+    }
+    .img-p3 {
+      height: 150px;
+      background: linear-gradient(145deg, #FAF7F2 0%, #F2C4CE 100%);
+    }
+
+    .img-icon {
+      position: relative;
+      z-index: 1;
+      font-size: 2.5rem;
+      filter: drop-shadow(0 2px 8px rgba(44,36,32,0.2));
+    }
+
+    .hero-floating-badge {
+      position: absolute;
+      bottom: 20px;
+      left: -20px;
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      animation: float 3s ease-in-out infinite;
+    }
+    .hero-floating-badge .badge-icon { font-size: 1.4rem; }
+    .hero-floating-badge .badge-text { font-size: 0.8rem; }
+    .hero-floating-badge .badge-text strong { display: block; color: var(--charcoal); font-size: 0.85rem; }
+    .hero-floating-badge .badge-text span { color: var(--muted); }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInRight {
+      from { opacity: 0; transform: translateX(40px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+
+    /* ============================================================
+       MARQUEE STRIP
+    ============================================================ */
+    .marquee-strip {
+      background: var(--charcoal);
+      padding: 14px 0;
+      overflow: hidden;
+    }
+    .marquee-track {
+      display: flex;
+      gap: 48px;
+      white-space: nowrap;
+      animation: marquee 20s linear infinite;
+    }
+    .marquee-track span {
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      color: var(--gold-light);
+      text-transform: uppercase;
+    }
+    .marquee-track .dot {
+      color: var(--rose);
+      font-size: 0.6rem;
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ============================================================
+       SERVICES SECTION
+    ============================================================ */
+    #services {
+      padding: 100px 0;
+      background: var(--white);
+    }
+
+    .services-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+    .services-header .section-sub { margin: 0 auto; }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .service-card {
+      background: var(--cream);
+      border-radius: var(--radius-lg);
+      padding: 36px 28px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid transparent;
+      transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition), background var(--transition);
+      cursor: default;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      bottom: -60px; right: -60px;
+      width: 160px; height: 160px;
+      border-radius: 50%;
+      background: var(--card-accent, rgba(201,169,110,0.08));
+      transition: transform var(--transition);
+    }
+    .service-card:hover {
+      border-color: var(--gold-light);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+    .service-card:hover::before { transform: scale(1.4); }
+
+    .service-card[data-accent="rose"]   { --card-accent: rgba(242,196,206,0.3); }
+    .service-card[data-accent="gold"]   { --card-accent: rgba(201,169,110,0.15); }
+    .service-card[data-accent="blush"]  { --card-accent: rgba(212,132,154,0.12); }
+    .service-card[data-accent="cream"]  { --card-accent: rgba(247,233,208,0.5); }
+
+    .service-icon {
+      width: 60px; height: 60px;
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      margin-bottom: 20px;
+      background: var(--icon-bg, var(--champagne));
+      position: relative;
+      z-index: 1;
+    }
+    .service-card[data-accent="rose"]  .service-icon { background: rgba(242,196,206,0.5); }
+    .service-card[data-accent="gold"]  .service-icon { background: var(--champagne); }
+    .service-card[data-accent="blush"] .service-icon { background: rgba(212,132,154,0.15); }
+    .service-card[data-accent="cream"] .service-icon { background: var(--gold-light); }
+
+    .service-name {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: var(--charcoal);
+      margin-bottom: 8px;
+      position: relative;
+      z-index: 1;
+    }
+    .service-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 1;
+    }
+    .service-price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      z-index: 1;
+    }
+    .service-price {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+    .service-price small {
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-weight: 400;
+    }
+    .service-book-btn {
+      background: transparent;
+      border: 1.5px solid var(--gold-light);
+      color: var(--gold);
+      padding: 8px 18px;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      font-family: var(--font-body);
+    }
+    .service-book-btn:hover {
+      background: var(--gold);
+      color: var(--white);
+      border-color: var(--gold);
+    }
+
+    /* ============================================================
+       WHY CHOOSE US
+    ============================================================ */
+    #why {
+      padding: 100px 0;
+      background: var(--cream);
+      position: relative;
+      overflow: hidden;
+    }
+    #why::before {
+      content: '';
+      position: absolute;
+      right: -100px; top: 50%;
+      transform: translateY(-50%);
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(242,196,206,0.15) 0%, transparent 70%);
+    }
+
+    .why-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .why-visual {
+      position: relative;
+    }
+    .why-main-img {
+      width: 100%;
+      height: 500px;
+      background: linear-gradient(135deg, #F2C4CE 0%, #D4849A 40%, #A85C72 100%);
+      border-radius: var(--radius-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 6rem;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+    .why-main-img::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(168,92,114,0.4) 0%, transparent 60%);
+    }
+    .why-main-img span { position: relative; z-index: 1; }
+
+    .why-accent-box {
+      position: absolute;
+      bottom: -24px;
+      right: -24px;
+      width: 180px;
+      background: var(--charcoal);
+      color: var(--white);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-lg);
+    }
+    .why-accent-box .acc-num {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .why-accent-box .acc-label {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.7);
+      margin-top: 4px;
+    }
+
+    .why-accent-box2 {
+      position: absolute;
+      top: -20px;
+      left: -20px;
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      box-shadow: var(--shadow);
+    }
+    .why-accent-box2 .stars { color: var(--gold); font-size: 0.85rem; letter-spacing: 2px; }
+    .why-accent-box2 .rating-text { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+
+    .why-features { display: flex; flex-direction: column; gap: 24px; }
+
+    .feature-item {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      padding: 20px;
+      border-radius: var(--radius);
+      background: var(--white);
+      border: 1px solid transparent;
+      transition: var(--transition);
+    }
+    .feature-item:hover {
+      border-color: var(--gold-light);
+      box-shadow: var(--shadow);
+      transform: translateX(4px);
+    }
+    .feature-icon {
+      width: 48px; height: 48px;
+      min-width: 48px;
+      border-radius: 12px;
+      background: var(--champagne);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+    }
+    .feature-text h4 {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--charcoal);
+      margin-bottom: 4px;
+    }
+    .feature-text p {
+      font-size: 0.87rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* ============================================================
+       TESTIMONIALS
+    ============================================================ */
+    #testimonials {
+      padding: 100px 0;
+      background: linear-gradient(135deg, var(--charcoal) 0%, #3D3028 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    #testimonials::before {
+      content: '"';
+      position: absolute;
+      top: -40px; left: 5%;
+      font-family: var(--font-display);
+      font-size: 30rem;
+      color: rgba(255,255,255,0.02);
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    #testimonials .section-title { color: var(--white); }
+    #testimonials .section-tag { background: rgba(201,169,110,0.2); }
+
+    .testimonials-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+    .testimonials-header .section-sub {
+      color: rgba(255,255,255,0.55);
+      margin: 0 auto;
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .testimonial-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      transition: var(--transition);
+      backdrop-filter: blur(4px);
+    }
+    .testimonial-card:hover {
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(201,169,110,0.3);
+      transform: translateY(-4px);
+    }
+    .testimonial-card.featured {
+      background: rgba(201,169,110,0.12);
+      border-color: rgba(201,169,110,0.35);
+    }
+
+    .tcard-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 20px;
+    }
+    .tcard-stars { color: var(--gold); font-size: 0.85rem; letter-spacing: 2px; }
+    .tcard-quote { color: var(--gold); font-size: 1.5rem; line-height: 1; }
+
+    .tcard-text {
+      font-size: 0.93rem;
+      color: rgba(255,255,255,0.75);
+      line-height: 1.8;
+      margin-bottom: 24px;
+      font-style: italic;
+    }
+
+    .tcard-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .tcard-avatar {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      background: rgba(242,196,206,0.2);
+      border: 2px solid rgba(201,169,110,0.3);
+    }
+    .tcard-name {
+      font-weight: 600;
+      color: var(--white);
+      font-size: 0.9rem;
+    }
+    .tcard-role {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.45);
+      margin-top: 1px;
+    }
+
+    /* ============================================================
+       BOOKING SECTION
+    ============================================================ */
+    #booking {
+      padding: 100px 0;
+      background: var(--white);
+      position: relative;
+    }
+
+    .booking-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 80px;
+      align-items: flex-start;
+    }
+
+    .booking-info { position: sticky; top: 100px; }
+    .booking-info .section-sub { margin-bottom: 36px; }
+
+    .booking-details {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .bdetail-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 18px;
+      background: var(--cream);
+      border-radius: var(--radius);
+    }
+    .bdetail-item .bd-icon { font-size: 1.2rem; }
+    .bdetail-item .bd-text { font-size: 0.88rem; color: var(--muted); }
+    .bdetail-item .bd-text strong { display: block; color: var(--charcoal); font-weight: 600; }
+
+    /* Booking Form */
+    .booking-form-wrap {
+      background: var(--cream);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      border: 1px solid var(--gold-light);
+      box-shadow: var(--shadow);
+    }
+
+    .form-title {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: var(--charcoal);
+      margin-bottom: 8px;
+    }
+    .form-subtitle {
+      font-size: 0.87rem;
+      color: var(--muted);
+      margin-bottom: 32px;
+    }
+
+    .form-group { margin-bottom: 18px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: var(--charcoal);
+      margin-bottom: 8px;
+    }
+    .form-group label span { color: var(--rose); margin-left: 2px; }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 13px 16px;
+      border: 1.5px solid rgba(201,169,110,0.3);
+      border-radius: var(--radius);
+      background: var(--white);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      color: var(--charcoal);
+      transition: border-color var(--transition), box-shadow var(--transition);
+      outline: none;
+      appearance: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(201,169,110,0.15);
+    }
+    .form-group input::placeholder { color: #BDB5AD; }
+    .form-group select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23C9A96E' d='M8 10L3 5h10z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; background-size: 14px; padding-right: 40px; cursor: pointer; }
+
+    /* Time slots */
+    .time-slots-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .time-slot {
+      padding: 10px 6px;
+      border: 1.5px solid rgba(201,169,110,0.25);
+      border-radius: 8px;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--charcoal);
+      background: var(--white);
+      cursor: pointer;
+      transition: var(--transition);
+      user-select: none;
+    }
+    .time-slot:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(201,169,110,0.05);
+    }
+    .time-slot.selected {
+      background: var(--gold);
+      color: var(--white);
+      border-color: var(--gold);
+    }
+    .time-slot.unavailable {
+      background: var(--ivory);
+      color: #C5B9B2;
+      cursor: not-allowed;
+      border-color: transparent;
+      text-decoration: line-through;
+      opacity: 0.6;
+    }
+
+    .form-submit-btn {
+      width: 100%;
+      padding: 16px;
+      background: var(--gold);
+      color: var(--white);
+      border: none;
+      border-radius: var(--radius);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .form-submit-btn:hover {
+      background: var(--deep-rose);
+      box-shadow: 0 8px 28px rgba(168,92,114,0.3);
+      transform: translateY(-1px);
+    }
+
+    /* Confirmation popup */
+    .confirmation-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(44,36,32,0.5);
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0; visibility: hidden;
+      transition: var(--transition);
+    }
+    .confirmation-overlay.show { opacity: 1; visibility: visible; }
+
+    .confirmation-box {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 48px 40px;
+      max-width: 440px;
+      width: 100%;
+      text-align: center;
+      transform: scale(0.9) translateY(20px);
+      transition: var(--transition);
+    }
+    .confirmation-overlay.show .confirmation-box {
+      transform: scale(1) translateY(0);
+    }
+
+    .confirm-icon { font-size: 3.5rem; margin-bottom: 16px; }
+    .confirm-title {
+      font-family: var(--font-display);
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: var(--charcoal);
+      margin-bottom: 10px;
+    }
+    .confirm-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 10px;
+    }
+    .confirm-details {
+      background: var(--cream);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin: 20px 0;
+      text-align: left;
+    }
+    .confirm-details p {
+      font-size: 0.87rem;
+      color: var(--charcoal);
+      padding: 4px 0;
+    }
+    .confirm-details p span { color: var(--gold); font-weight: 600; }
+    .confirm-close {
+      margin-top: 12px;
+      background: var(--gold);
+      color: var(--white);
+      border: none;
+      padding: 14px 36px;
+      border-radius: 50px;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .confirm-close:hover { background: var(--deep-rose); }
+
+    /* ============================================================
+       CONTACT SECTION
+    ============================================================ */
+    #contact {
+      padding: 100px 0;
+      background: var(--cream);
+    }
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    .contact-cards { display: flex; flex-direction: column; gap: 16px; margin-top: 32px; }
+
+    .contact-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      border: 1px solid var(--ivory);
+      transition: var(--transition);
+    }
+    .contact-card:hover {
+      border-color: var(--gold-light);
+      box-shadow: var(--shadow);
+      transform: translateX(4px);
+    }
+    .contact-card-icon {
+      width: 48px; height: 48px;
+      min-width: 48px;
+      border-radius: 12px;
+      background: var(--champagne);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+    }
+    .contact-card-text h4 { font-size: 0.88rem; font-weight: 600; color: var(--charcoal); margin-bottom: 3px; }
+    .contact-card-text p  { font-size: 0.83rem; color: var(--muted); }
+
+    .whatsapp-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #25D366;
+      color: var(--white);
+      padding: 14px 28px;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-top: 24px;
+      transition: var(--transition);
+      box-shadow: 0 6px 24px rgba(37,211,102,0.3);
+    }
+    .whatsapp-btn:hover {
+      background: #1ebe5a;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 32px rgba(37,211,102,0.4);
+    }
+
+    .map-container {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--gold-light);
+    }
+    .map-placeholder {
+      width: 100%;
+      height: 380px;
+      background: linear-gradient(135deg, #E8D5B0 0%, #F2C4CE 50%, #FAF7F2 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      position: relative;
+    }
+    .map-placeholder iframe {
+      width: 100%; height: 100%;
+      border: none;
+      display: block;
+    }
+    /* If you want to use an actual Google Maps embed, replace the .map-placeholder div
+       with: <iframe src="YOUR_GOOGLE_MAPS_EMBED_URL" ...></iframe> */
+    .map-icon { font-size: 3rem; }
+    .map-label {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      color: var(--charcoal);
+    }
+    .map-sub { font-size: 0.85rem; color: var(--muted); }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer {
+      background: var(--charcoal);
+      padding: 70px 0 28px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 60px;
+    }
+
+    .footer-brand .nav-logo { color: var(--white); font-size: 1.6rem; margin-bottom: 14px; }
+    .footer-brand p {
+      font-size: 0.87rem;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.75;
+      max-width: 280px;
+      margin-bottom: 24px;
+    }
+
+    .social-links { display: flex; gap: 10px; }
+    .social-link {
+      width: 38px; height: 38px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      color: rgba(255,255,255,0.6);
+      transition: var(--transition);
+      text-decoration: none;
+    }
+    .social-link:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--white);
+      transform: translateY(-2px);
+    }
+
+    .footer-col h4 {
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul li a {
+      font-size: 0.87rem;
+      color: rgba(255,255,255,0.5);
+      transition: color var(--transition);
+    }
+    .footer-col ul li a:hover { color: var(--gold-light); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-bottom p {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.3);
+    }
+    .footer-bottom p span { color: var(--gold); }
+
+    /* ============================================================
+       BACK TO TOP
+    ============================================================ */
+    #backToTop {
+      position: fixed;
+      bottom: 28px; right: 28px;
+      width: 46px; height: 46px;
+      background: var(--gold);
+      color: var(--white);
+      border: none;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+      box-shadow: 0 6px 24px rgba(201,169,110,0.4);
+      transition: var(--transition);
+      z-index: 500;
+      opacity: 0; visibility: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #backToTop.show { opacity: 1; visibility: visible; }
+    #backToTop:hover {
+      background: var(--deep-rose);
+      transform: translateY(-3px);
+    }
+
+    /* ============================================================
+       RESPONSIVE – TABLET
+    ============================================================ */
+    @media (max-width: 1024px) {
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 36px; }
+      .why-layout  { grid-template-columns: 1fr; gap: 48px; }
+      .why-visual  { max-width: 500px; margin: 0 auto; }
+    }
+
+    /* ============================================================
+       RESPONSIVE – MOBILE
+    ============================================================ */
+    @media (max-width: 768px) {
+      /* Nav */
+      .nav-links { display: none; }
+      .hamburger  { display: flex; }
+
+      /* Hero */
+      .hero-content { grid-template-columns: 1fr; gap: 48px; }
+      .hero-right   { display: none; } /* Hide on mobile for clean look */
+      .hero-stats   { gap: 24px; }
+      .stat-num     { font-size: 1.6rem; }
+
+      /* Sections */
+      #services, #why, #testimonials, #booking, #contact { padding: 72px 0; }
+
+      /* Why */
+      .why-main-img { height: 320px; }
+      .why-accent-box  { right: -8px; bottom: -12px; }
+      .why-accent-box2 { left: -8px; top: -12px; }
+
+      /* Booking */
+      .booking-layout { grid-template-columns: 1fr; gap: 40px; }
+      .booking-info   { position: static; }
+      .booking-form-wrap { padding: 28px 22px; }
+      .form-row       { grid-template-columns: 1fr; }
+      .time-slots-grid { grid-template-columns: repeat(3, 1fr); }
+
+      /* Contact */
+      .contact-layout { grid-template-columns: 1fr; gap: 40px; }
+
+      /* Footer */
+      .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+
+      /* Confirmation */
+      .confirmation-box { padding: 36px 24px; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-actions { flex-direction: column; }
+      .btn-primary, .btn-outline { width: 100%; justify-content: center; }
+      .hero-stats { justify-content: space-around; }
+      .time-slots-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       LOADING SCREEN
+  ============================================================ -->
+  <div id="loader">
+    <div class="loader-logo">Celebrity <span>Care</span> Salon</div>
+    <div class="loader-bar"></div>
+  </div>
+
+
+  <!-- ============================================================
+       STICKY NAVIGATION
+  ============================================================ -->
+  <nav id="navbar">
+    <a href="#hero" class="nav-logo">Celebrity <span>Care</span></a>
+
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#why">About</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#booking" class="nav-cta">Book Now</a></li>
+    </ul>
+
+    <button class="hamburger" id="hamburger" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <nav class="mobile-menu" id="mobileMenu">
+    <a href="#services"     onclick="closeMobileMenu()">Services</a>
+    <a href="#why"          onclick="closeMobileMenu()">About Us</a>
+    <a href="#testimonials" onclick="closeMobileMenu()">Reviews</a>
+    <a href="#contact"      onclick="closeMobileMenu()">Contact</a>
+    <a href="#booking" class="mobile-cta" onclick="closeMobileMenu()">✦ Book Appointment</a>
+  </nav>
+  <div class="overlay" id="overlay" onclick="closeMobileMenu()"></div>
+
+
+  <!-- ============================================================
+       HERO SECTION
+  ============================================================ -->
+  <section id="hero">
+    <div class="container">
+      <div class="hero-content">
+
+        <!-- Left: Text -->
+        <div class="hero-left">
+          <div class="hero-badge">Premium Beauty Experience</div>
+
+          <h1 class="hero-title">
+            Reveal Your
+            <em>Inner Beauty</em>
+            <span class="gold-word">& Glow</span>
+          </h1>
+
+          <p class="hero-desc">
+            Welcome to Celebrity Care Salon — where luxury meets artistry.
+            From transformative haircuts to radiant facials, we craft beauty
+            experiences as unique as you are.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#booking" class="btn-primary">✦ Book Appointment</a>
+            <a href="#services" class="btn-outline">Explore Services →</a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-item">
+              <div class="stat-num">5K<span>+</span></div>
+              <div class="stat-label">Happy Clients</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">12<span>+</span></div>
+              <div class="stat-label">Years of Expertise</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">4.9<span>★</span></div>
+              <div class="stat-label">Average Rating</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Visual Collage -->
+        <div class="hero-right">
+          <div class="hero-img-grid">
+            <div class="hero-img-card">
+              <div class="img-placeholder img-p1">
+                <span class="img-icon">💆‍♀️</span>
+              </div>
+            </div>
+            <div class="hero-img-card">
+              <div class="img-placeholder img-p2">
+                <span class="img-icon">💄</span>
+              </div>
+            </div>
+            <div class="hero-img-card">
+              <div class="img-placeholder img-p3">
+                <span class="img-icon">✂️</span>
+              </div>
+            </div>
+          </div>
+          <div class="hero-floating-badge">
+            <span class="badge-icon">⭐</span>
+            <div class="badge-text">
+              <strong>Rated #1 Salon</strong>
+              <span>in the city</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Marquee Strip -->
+  <div class="marquee-strip">
+    <div class="marquee-track" id="marqueeTrack">
+      <!-- Duplicated for infinite loop -->
+      <span>Haircut</span><span class="dot">✦</span>
+      <span>Facial Treatment</span><span class="dot">✦</span>
+      <span>Bridal Makeup</span><span class="dot">✦</span>
+      <span>Luxury Spa</span><span class="dot">✦</span>
+      <span>Nail Art</span><span class="dot">✦</span>
+      <span>Hair Coloring</span><span class="dot">✦</span>
+      <span>Eyebrows</span><span class="dot">✦</span>
+      <span>Body Massage</span><span class="dot">✦</span>
+      <span>Haircut</span><span class="dot">✦</span>
+      <span>Facial Treatment</span><span class="dot">✦</span>
+      <span>Bridal Makeup</span><span class="dot">✦</span>
+      <span>Luxury Spa</span><span class="dot">✦</span>
+      <span>Nail Art</span><span class="dot">✦</span>
+      <span>Hair Coloring</span><span class="dot">✦</span>
+      <span>Eyebrows</span><span class="dot">✦</span>
+      <span>Body Massage</span><span class="dot">✦</span>
+    </div>
+  </div>
+
+
+  <!-- ============================================================
+       SERVICES SECTION
+  ============================================================ -->
+  <section id="services">
+    <div class="container">
+      <div class="services-header reveal">
+        <span class="section-tag">What We Offer</span>
+        <h2 class="section-title">Our <em>Signature</em> Services</h2>
+        <p class="section-sub">
+          Each service is thoughtfully crafted using premium products
+          and delivered by our team of certified beauty experts.
+        </p>
+      </div>
+
+      <div class="services-grid">
+
+        <!-- Haircut -->
+        <div class="service-card reveal reveal-delay-1" data-accent="rose">
+          <div class="service-icon">✂️</div>
+          <h3 class="service-name">Haircut & Styling</h3>
+          <p class="service-desc">
+            Precision cuts tailored to your face shape and lifestyle.
+            From classic trims to bold transformations — we do it all.
+          </p>
+          <div class="service-price-row">
+            <div class="service-price">
+              ₹299 <small>onwards</small>
+            </div>
+            <button class="service-book-btn" onclick="scrollToBooking('Haircut & Styling')">Book Now</button>
+          </div>
+        </div>
+
+        <!-- Facial -->
+        <div class="service-card reveal reveal-delay-2" data-accent="gold">
+          <div class="service-icon">✨</div>
+          <h3 class="service-name">Facial & Skin Care</h3>
+          <p class="service-desc">
+            Deep-cleansing facials using luxury skincare brands.
+            Brighten, hydrate, and restore your natural radiance.
+          </p>
+          <div class="service-price-row">
+            <div class="service-price">
+              ₹499 <small>onwards</small>
+            </div>
+            <button class="service-book-btn" onclick="scrollToBooking('Facial & Skin Care')">Book Now</button>
+          </div>
+        </div>
+
+        <!-- Makeup -->
+        <div class="service-card reveal reveal-delay-3" data-accent="blush">
+          <div class="service-icon">💄</div>
+          <h3 class="service-name">Makeup & Grooming</h3>
+          <p class="service-desc">
+            From natural everyday looks to full glam bridal makeup.
+            Our artists make you shine on your most special occasions.
+          </p>
+          <div class="service-price-row">
+            <div class="service-price">
+              ₹799 <small>onwards</small>
+            </div>
+            <button class="service-book-btn" onclick="scrollToBooking('Makeup & Grooming')">Book Now</button>
+          </div>
+        </div>
+
+        <!-- Spa -->
+        <div class="service-card reveal reveal-delay-4" data-accent="cream">
+          <div class="service-icon">🧖‍♀️</div>
+          <h3 class="service-name">Spa & Relaxation</h3>
+          <p class="service-desc">
+            Unwind with our luxurious body treatments, massages,
+            and aromatherapy rituals designed to restore your body and mind.
+          </p>
+          <div class="service-price-row">
+            <div class="service-price">
+              ₹999 <small>onwards</small>
+            </div>
+            <button class="service-book-btn" onclick="scrollToBooking('Spa & Relaxation')">Book Now</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       WHY CHOOSE US
+  ============================================================ -->
+  <section id="why">
+    <div class="container">
+      <div class="why-layout">
+
+        <!-- Visual -->
+        <div class="why-visual reveal">
+          <div class="why-main-img">
+            <span>💅</span>
+          </div>
+          <div class="why-accent-box">
+            <div class="acc-num">500+</div>
+            <div class="acc-label">5-Star Reviews</div>
+          </div>
+          <div class="why-accent-box2">
+            <div class="stars">★★★★★</div>
+            <div class="rating-text">Trusted by clients</div>
+          </div>
+        </div>
+
+        <!-- Features -->
+        <div>
+          <span class="section-tag reveal">Why Choose Us</span>
+          <h2 class="section-title reveal">The Celebrity Care <em>Promise</em></h2>
+          <p class="section-sub reveal" style="margin-bottom: 36px;">
+            We combine years of expertise with a genuine passion for beauty,
+            ensuring every visit leaves you feeling your absolute best.
+          </p>
+
+          <div class="why-features">
+            <div class="feature-item reveal reveal-delay-1">
+              <div class="feature-icon">🏆</div>
+              <div class="feature-text">
+                <h4>Award-Winning Stylists</h4>
+                <p>Our team holds certifications from top international beauty academies with 10+ years of hands-on experience.</p>
+              </div>
+            </div>
+            <div class="feature-item reveal reveal-delay-2">
+              <div class="feature-icon">🌿</div>
+              <div class="feature-text">
+                <h4>Premium, Eco-Friendly Products</h4>
+                <p>We use only certified organic and luxury beauty products that are gentle on your skin and kind to the planet.</p>
+              </div>
+            </div>
+            <div class="feature-item reveal reveal-delay-3">
+              <div class="feature-icon">⏰</div>
+              <div class="feature-text">
+                <h4>Always On Time, Every Time</h4>
+                <p>We respect your schedule. Appointments are honored promptly — no long waits, just pure pampering.</p>
+              </div>
+            </div>
+            <div class="feature-item reveal reveal-delay-4">
+              <div class="feature-icon">💎</div>
+              <div class="feature-text">
+                <h4>Luxury Ambience & Hygiene</h4>
+                <p>Step into our immaculate salon — every tool sterilized, every corner spotless, every experience five-star.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       TESTIMONIALS
+  ============================================================ -->
+  <section id="testimonials">
+    <div class="container">
+      <div class="testimonials-header reveal">
+        <span class="section-tag">Client Love</span>
+        <h2 class="section-title">What Our <em>Clients Say</em></h2>
+        <p class="section-sub">
+          Don't just take our word for it — thousands of happy clients
+          share their Celebrity Care experience.
+        </p>
+      </div>
+
+      <div class="testimonials-grid">
+
+        <div class="testimonial-card featured reveal reveal-delay-1">
+          <div class="tcard-top">
+            <div class="tcard-stars">★★★★★</div>
+            <div class="tcard-quote">❝</div>
+          </div>
+          <p class="tcard-text">
+            "I walked in nervous about a dramatic cut and walked out
+            absolutely in love with my hair. The stylist listened so
+            carefully and created exactly what I envisioned. Best salon
+            experience of my life!"
+          </p>
+          <div class="tcard-author">
+            <div class="tcard-avatar">👩</div>
+            <div>
+              <div class="tcard-name">Priya Sharma</div>
+              <div class="tcard-role">Regular Client · Haircut & Styling</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card reveal reveal-delay-2">
+          <div class="tcard-top">
+            <div class="tcard-stars">★★★★★</div>
+            <div class="tcard-quote">❝</div>
+          </div>
+          <p class="tcard-text">
+            "Got my bridal makeup done here and it was beyond perfect.
+            The team understood my vision beautifully. My skin looked
+            radiant all day — so many compliments!"
+          </p>
+          <div class="tcard-author">
+            <div class="tcard-avatar">👰</div>
+            <div>
+              <div class="tcard-name">Anjali Mehta</div>
+              <div class="tcard-role">Bridal Client · Makeup</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card reveal reveal-delay-3">
+          <div class="tcard-top">
+            <div class="tcard-stars">★★★★★</div>
+            <div class="tcard-quote">❝</div>
+          </div>
+          <p class="tcard-text">
+            "The spa package is out of this world! I came in stressed
+            and left feeling like a completely new person. The ambience,
+            the products, the staff — all absolutely top-notch!"
+          </p>
+          <div class="tcard-author">
+            <div class="tcard-avatar">🧖</div>
+            <div>
+              <div class="tcard-name">Sneha Kapoor</div>
+              <div class="tcard-role">Spa Enthusiast · Spa Package</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       BOOKING SECTION
+  ============================================================ -->
+  <section id="booking">
+    <div class="container">
+      <div class="booking-layout">
+
+        <!-- Info Column -->
+        <div class="booking-info reveal">
+          <span class="section-tag">Easy Booking</span>
+          <h2 class="section-title">Reserve Your <em>Spot</em> Today</h2>
+          <p class="section-sub">
+            Book your appointment in under 60 seconds.
+            Choose your service, pick a date, and we'll take care of the rest.
+          </p>
+
+          <div class="booking-details" style="margin-top: 36px;">
+            <div class="bdetail-item">
+              <span class="bd-icon">📍</span>
+              <div class="bd-text">
+                <strong>Our Location</strong>
+                123 Beauty Lane, Luxury Plaza, Mumbai – 400001
+              </div>
+            </div>
+            <div class="bdetail-item">
+              <span class="bd-icon">🕐</span>
+              <div class="bd-text">
+                <strong>Working Hours</strong>
+                Mon–Sat: 9:00 AM – 8:00 PM &nbsp;|&nbsp; Sun: 10:00 AM – 6:00 PM
+              </div>
+            </div>
+            <div class="bdetail-item">
+              <span class="bd-icon">📞</span>
+              <div class="bd-text">
+                <strong>Call Us</strong>
+                +91 98765 43210
+              </div>
+            </div>
+            <div class="bdetail-item">
+              <span class="bd-icon">💳</span>
+              <div class="bd-text">
+                <strong>Payment Methods</strong>
+                Cash, UPI, Debit / Credit Card
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Booking Form -->
+        <div class="booking-form-wrap reveal reveal-delay-2">
+          <h3 class="form-title">Book an Appointment</h3>
+          <p class="form-subtitle">Fill out the form below and we'll confirm your slot shortly.</p>
+
+          <form id="bookingForm" novalidate>
+
+            <!-- Name + Phone -->
+            <div class="form-row">
+              <div class="form-group">
+                <label for="bName">Full Name <span>*</span></label>
+                <input type="text" id="bName" placeholder="Your full name" required/>
+              </div>
+              <div class="form-group">
+                <label for="bPhone">Phone Number <span>*</span></label>
+                <input type="tel" id="bPhone" placeholder="+91 00000 00000" required/>
+              </div>
+            </div>
+
+            <!-- Service -->
+            <div class="form-group">
+              <label for="bService">Select Service <span>*</span></label>
+              <select id="bService" required>
+                <option value="" disabled selected>Choose a service…</option>
+                <option value="Haircut & Styling">✂️  Haircut & Styling — from ₹299</option>
+                <option value="Facial & Skin Care">✨  Facial & Skin Care — from ₹499</option>
+                <option value="Makeup & Grooming">💄  Makeup & Grooming — from ₹799</option>
+                <option value="Spa & Relaxation">🧖‍♀️  Spa & Relaxation — from ₹999</option>
+              </select>
+            </div>
+
+            <!-- Date -->
+            <div class="form-group">
+              <label for="bDate">Preferred Date <span>*</span></label>
+              <input type="date" id="bDate" required/>
+            </div>
+
+            <!-- Time Slots -->
+            <div class="form-group">
+              <label>Select Time Slot <span>*</span></label>
+              <div class="time-slots-grid" id="timeSlotsGrid">
+                <!-- Rendered by JS -->
+              </div>
+              <input type="hidden" id="bTime" required/>
+            </div>
+
+            <!-- Notes -->
+            <div class="form-group">
+              <label for="bNotes">Additional Notes</label>
+              <input type="text" id="bNotes" placeholder="Any special requests? (optional)"/>
+            </div>
+
+            <button type="submit" class="form-submit-btn">
+              ✦ Confirm Appointment
+            </button>
+
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       CONTACT SECTION
+  ============================================================ -->
+  <section id="contact">
+    <div class="container">
+
+      <div style="margin-bottom: 60px;" class="reveal">
+        <span class="section-tag">Get In Touch</span>
+        <h2 class="section-title">Visit or <em>Contact</em> Us</h2>
+        <p class="section-sub">
+          We'd love to hear from you. Drop by our salon or reach out
+          through any of the channels below.
+        </p>
+      </div>
+
+      <div class="contact-layout">
+
+        <!-- Contact Info -->
+        <div>
+          <div class="contact-cards">
+            <div class="contact-card reveal reveal-delay-1">
+              <div class="contact-card-icon">📍</div>
+              <div class="contact-card-text">
+                <h4>Our Address</h4>
+                <p>123 Beauty Lane, Luxury Plaza, Mumbai – 400001</p>
+              </div>
+            </div>
+            <div class="contact-card reveal reveal-delay-2">
+              <div class="contact-card-icon">📞</div>
+              <div class="contact-card-text">
+                <h4>Phone</h4>
+                <p>+91 98765 43210</p>
+              </div>
+            </div>
+            <div class="contact-card reveal reveal-delay-3">
+              <div class="contact-card-icon">📧</div>
+              <div class="contact-card-text">
+                <h4>Email</h4>
+                <p>hello@celebritycaresalon.com</p>
+              </div>
+            </div>
+            <div class="contact-card reveal reveal-delay-4">
+              <div class="contact-card-icon">🕐</div>
+              <div class="contact-card-text">
+                <h4>Working Hours</h4>
+                <p>Mon–Sat: 9AM–8PM &nbsp;|&nbsp; Sun: 10AM–6PM</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- WhatsApp CTA -->
+          <a href="https://wa.me/919876543210?text=Hi!%20I%20would%20like%20to%20book%20an%20appointment%20at%20Celebrity%20Care%20Salon."
+             target="_blank" class="whatsapp-btn reveal" style="display:inline-flex; margin-top:28px;">
+            💬 Chat on WhatsApp
+          </a>
+        </div>
+
+        <!-- Map -->
+        <div class="reveal reveal-delay-2">
+          <div class="map-container">
+            <!-- 
+              TO USE REAL GOOGLE MAPS:
+              Replace this div with:
+              <iframe src="https://maps.google.com/maps?q=YOUR+ADDRESS&output=embed"
+                      width="100%" height="380" style="border:0;" allowfullscreen="" loading="lazy">
+              </iframe>
+            -->
+            <div class="map-placeholder">
+              <span class="map-icon">🗺️</span>
+              <div class="map-label">Celebrity Care Salon</div>
+              <div class="map-sub">123 Beauty Lane, Mumbai</div>
+              <div class="map-sub" style="margin-top:4px; font-size:0.78rem; color:#bbb;">
+                Replace this with a Google Maps embed
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+
+        <!-- Brand -->
+        <div class="footer-brand">
+          <div class="nav-logo">Celebrity <span>Care</span></div>
+          <p>
+            Where luxury beauty meets expert care. Transforming looks
+            and boosting confidence since 2012. Your beauty is our passion.
+          </p>
+          <div class="social-links">
+            <a href="#" class="social-link" aria-label="Instagram">📸</a>
+            <a href="#" class="social-link" aria-label="Facebook">👍</a>
+            <a href="#" class="social-link" aria-label="YouTube">▶️</a>
+            <a href="#" class="social-link" aria-label="WhatsApp">💬</a>
+          </div>
+        </div>
+
+        <!-- Services -->
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#services">Haircut & Styling</a></li>
+            <li><a href="#services">Facial & Skin Care</a></li>
+            <li><a href="#services">Makeup & Grooming</a></li>
+            <li><a href="#services">Spa & Relaxation</a></li>
+            <li><a href="#services">Nail Art</a></li>
+          </ul>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#why">About Us</a></li>
+            <li><a href="#testimonials">Reviews</a></li>
+            <li><a href="#booking">Book Appointment</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="tel:+919876543210">+91 98765 43210</a></li>
+            <li><a href="mailto:hello@celebritycaresalon.com">hello@celebritycaresalon.com</a></li>
+            <li><a href="#contact">123 Beauty Lane, Mumbai</a></li>
+            <li><a href="#contact">Mon–Sat: 9AM – 8PM</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2024 <span>Celebrity Care Salon</span>. All rights reserved.</p>
+        <p>Designed with <span>♥</span> for beauty lovers</p>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- Back to Top Button -->
+  <button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+
+  <!-- Confirmation Modal -->
+  <div class="confirmation-overlay" id="confirmOverlay">
+    <div class="confirmation-box">
+      <div class="confirm-icon">🌸</div>
+      <h3 class="confirm-title">Appointment Booked!</h3>
+      <p class="confirm-desc">
+        Thank you! Your appointment has been successfully confirmed.
+        We'll call you shortly to verify your booking.
+      </p>
+      <div class="confirm-details" id="confirmDetails">
+        <!-- Filled by JS -->
+      </div>
+      <button class="confirm-close" onclick="closeConfirmation()">✦ Wonderful, Thanks!</button>
+    </div>
+  </div>
+
+
+  <!-- ============================================================
+       JAVASCRIPT
+  ============================================================ -->
+  <script>
+    /* ============================================================
+       LOADER
+    ============================================================ */
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('loader').classList.add('hidden');
+      }, 1200);
+    });
+
+
+    /* ============================================================
+       NAVBAR – Scroll Effect
+    ============================================================ */
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 50);
+      document.getElementById('backToTop').classList.toggle('show', window.scrollY > 400);
+    });
+
+
+    /* ============================================================
+       MOBILE MENU
+    ============================================================ */
+    const hamburger    = document.getElementById('hamburger');
+    const mobileMenu   = document.getElementById('mobileMenu');
+    const overlay      = document.getElementById('overlay');
+
+    hamburger.addEventListener('click', () => {
+      const isOpen = mobileMenu.classList.toggle('open');
+      overlay.classList.toggle('show', isOpen);
+      hamburger.classList.toggle('active', isOpen);
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+    });
+
+    function closeMobileMenu() {
+      mobileMenu.classList.remove('open');
+      overlay.classList.remove('show');
+      hamburger.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+
+    /* ============================================================
+       SCROLL REVEAL
+    ============================================================ */
+    const revealEls = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    revealEls.forEach(el => revealObserver.observe(el));
+
+
+    /* ============================================================
+       TIME SLOTS LOGIC
+    ============================================================ */
+    const allSlots = [
+      '9:00 AM','9:30 AM','10:00 AM','10:30 AM',
+      '11:00 AM','11:30 AM','12:00 PM','12:30 PM',
+      '2:00 PM','2:30 PM','3:00 PM','3:30 PM',
+      '4:00 PM','4:30 PM','5:00 PM','5:30 PM',
+      '6:00 PM','6:30 PM'
+    ];
+
+    // Simulate some booked slots (in real app: fetch from backend)
+    const bookedSlots = ['10:00 AM', '11:30 AM', '2:30 PM', '5:00 PM'];
+
+    let selectedTime = '';
+
+    function renderTimeSlots() {
+      const grid = document.getElementById('timeSlotsGrid');
+      grid.innerHTML = '';
+
+      allSlots.forEach(slot => {
+        const div = document.createElement('div');
+        div.className = 'time-slot';
+        div.textContent = slot;
+
+        if (bookedSlots.includes(slot)) {
+          div.classList.add('unavailable');
+        } else {
+          div.addEventListener('click', () => {
+            document.querySelectorAll('.time-slot').forEach(s => s.classList.remove('selected'));
+            div.classList.add('selected');
+            selectedTime = slot;
+            document.getElementById('bTime').value = slot;
+          });
+        }
+
+        grid.appendChild(div);
+      });
+    }
+
+    // Set min date on date picker (today)
+    const dateInput = document.getElementById('bDate');
+    const today = new Date();
+    const yyyy = today.getFullYear();
+    const mm   = String(today.getMonth()+1).padStart(2,'0');
+    const dd   = String(today.getDate()).padStart(2,'0');
+    dateInput.min = `${yyyy}-${mm}-${dd}`;
+
+    renderTimeSlots();
+
+
+    /* ============================================================
+       BOOKING FORM SUBMISSION
+    ============================================================ */
+    document.getElementById('bookingForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const name    = document.getElementById('bName').value.trim();
+      const phone   = document.getElementById('bPhone').value.trim();
+      const service = document.getElementById('bService').value;
+      const date    = document.getElementById('bDate').value;
+      const time    = document.getElementById('bTime').value;
+      const notes   = document.getElementById('bNotes').value.trim();
+
+      // Validation
+      if (!name)    { shakeInput('bName',    'Please enter your name');    return; }
+      if (!phone)   { shakeInput('bPhone',   'Please enter your phone');   return; }
+      if (!service) { shakeInput('bService', 'Please select a service');   return; }
+      if (!date)    { shakeInput('bDate',    'Please choose a date');      return; }
+      if (!time)    {
+        const grid = document.getElementById('timeSlotsGrid');
+        grid.style.outline = '2px solid var(--rose)';
+        grid.style.borderRadius = '8px';
+        setTimeout(() => grid.style.outline = '', 2000);
+        alert('⏰ Please select a time slot');
+        return;
+      }
+
+      // Format date for display
+      const dateObj = new Date(date + 'T00:00:00');
+      const formattedDate = dateObj.toLocaleDateString('en-IN', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
+
+      // Save to localStorage
+      const booking = { name, phone, service, date, time, notes, bookedAt: new Date().toISOString() };
+      const existing = JSON.parse(localStorage.getItem('celebrityCareSalonBookings') || '[]');
+      existing.push(booking);
+      localStorage.setItem('celebrityCareSalonBookings', JSON.stringify(existing));
+
+      // Show confirmation
+      document.getElementById('confirmDetails').innerHTML = `
+        <p>👤 <span>Name:</span> ${name}</p>
+        <p>📱 <span>Phone:</span> ${phone}</p>
+        <p>💆 <span>Service:</span> ${service}</p>
+        <p>📅 <span>Date:</span> ${formattedDate}</p>
+        <p>⏰ <span>Time:</span> ${time}</p>
+        ${notes ? `<p>📝 <span>Notes:</span> ${notes}</p>` : ''}
+      `;
+      document.getElementById('confirmOverlay').classList.add('show');
+
+      // Reset form
+      document.getElementById('bookingForm').reset();
+      document.querySelectorAll('.time-slot').forEach(s => s.classList.remove('selected'));
+      selectedTime = '';
+      document.getElementById('bTime').value = '';
+    });
+
+
+    /* ============================================================
+       HELPER – Shake invalid input
+    ============================================================ */
+    function shakeInput(id, msg) {
+      const el = document.getElementById(id);
+      el.style.borderColor = 'var(--rose)';
+      el.style.animation = 'shake 0.4s ease';
+      el.focus();
+      setTimeout(() => {
+        el.style.borderColor = '';
+        el.style.animation = '';
+      }, 1500);
+    }
+
+    // Add shake keyframe
+    const shakeStyle = document.createElement('style');
+    shakeStyle.textContent = `
+      @keyframes shake {
+        0%,100%{ transform:translateX(0); }
+        20%{ transform:translateX(-6px); }
+        40%{ transform:translateX(6px); }
+        60%{ transform:translateX(-4px); }
+        80%{ transform:translateX(4px); }
+      }
+    `;
+    document.head.appendChild(shakeStyle);
+
+
+    /* ============================================================
+       CLOSE CONFIRMATION
+    ============================================================ */
+    function closeConfirmation() {
+      document.getElementById('confirmOverlay').classList.remove('show');
+    }
+
+    // Close on overlay click
+    document.getElementById('confirmOverlay').addEventListener('click', (e) => {
+      if (e.target === e.currentTarget) closeConfirmation();
+    });
+
+
+    /* ============================================================
+       SCROLL TO BOOKING & PRE-SELECT SERVICE
+    ============================================================ */
+    function scrollToBooking(service) {
+      document.getElementById('booking').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setTimeout(() => {
+        const sel = document.getElementById('bService');
+        for (let opt of sel.options) {
+          if (opt.value === service) { sel.value = service; break; }
+        }
+      }, 600);
+    }
+  </script>
+</body>
+</html>
